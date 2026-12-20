@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-cream: #faf7f2;
+  --color-linen: #f2ece0;
+  --color-parchment: #e7ddcb;
+  --color-forest-950: #0b2219;
+  --color-forest-900: #113124;
+  --color-forest-800: #174030;
+  --color-forest-700: #1f533e;
+  --color-gold-600: #9f7932;
+  --color-gold-500: #b89246;
+  --color-gold-400: #cba962;
+  --color-gold-200: #e8d7b2;
+  --color-ink-900: #17231d;
+  --color-ink-600: #4a554e;
+  --color-ink-500: #636e66;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-cream);
+    color: var(--color-ink-900);
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Subtle luxury lattice background for AI Agent chat workspace */
+.chat-heritage-pattern {
+  background-color: #f6f1e7;
+  background-image:
+    radial-gradient(rgba(184, 146, 70, 0.14) 1px, transparent 1px),
+    radial-gradient(rgba(17, 49, 36, 0.05) 1px, #f6f1e7 1px);
+  background-size: 32px 32px;
+  background-position: 0 0, 16px 16px;
+}
+
+/* Gentle reveal animations respecting reduced motion */
+@keyframes fadeRise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes msgEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes typingBounce {
+  0%,
+  80%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+  40% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+.animate-fade-rise {
+  animation: fadeRise 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-msg-enter {
+  animation: msgEnter 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.typing-dot-1 {
+  animation: typingBounce 1.2s infinite ease-in-out;
+}
+.typing-dot-2 {
+  animation: typingBounce 1.2s infinite ease-in-out 0.16s;
+}
+.typing-dot-3 {
+  animation: typingBounce 1.2s infinite ease-in-out 0.32s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-rise,
+  .animate-msg-enter,
+  .typing-dot-1,
+  .typing-dot-2,
+  .typing-dot-3 {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto !important;
+  }
+}
